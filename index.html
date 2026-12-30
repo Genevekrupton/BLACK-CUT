@@ -1,0 +1,1009 @@
+html
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLACK CUT — Премиальный барбершоп | Берлин, Mitte</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            graphite: '#121216',
+            walnut: '#1E1713',
+            gold: '#D4AF37',
+            goldMuted: '#C8A24A',
+            champagne: '#E8D399'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #09090b;
+      --bg-graphite: #121216;
+      --bg-walnut: #1e1713;
+      --gold-primary: #d4af37;
+      --gold-secondary: #c8a24a;
+      --border-gold: rgba(212, 175, 55, 0.24);
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f3e2a6 0%, #d4af37 45%, #a57c24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #e5c668 0%, #c8a24a 55%, #9d7522 100%);
+      color: #09090b;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .gold-btn:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 10px 30px -8px rgba(212, 175, 55, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .luxury-card {
+      background: linear-gradient(180deg, rgba(24, 24, 29, 0.92) 0%, rgba(15, 14, 15, 0.96) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .luxury-card:hover {
+      border-color: rgba(212, 175, 55, 0.5);
+    }
+
+    .walnut-texture {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.08), transparent 45%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(38, 27, 20, 0.55) 0px,
+          rgba(38, 27, 20, 0.55) 14px,
+          rgba(22, 16, 13, 0.75) 14px,
+          rgba(22, 16, 13, 0.75) 16px
+        );
+    }
+
+    .editorial-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
+    }
+
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .toast-enter {
+      animation: toastSlide 0.3s ease forwards;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-champagne">
+
+  <!-- Reusable SVG Monogram Definition -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="bcGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#F4E3A8" />
+        <stop offset="48%" stop-color="#D4AF37" />
+        <stop offset="100%" stop-color="#9A7221" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ==================== НАВИГАЦИЯ ==================== -->
+  <header id="navbar" class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/85 border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 shrink-0 group">
+        <svg class="w-10 h-10" viewBox="0 0 120 120" fill="none" aria-label="Монограмма BC">
+          <path d="M22 20H64L74 30L64 40H40V54H58L66 62L58 70H40V88H68L78 98L68 100H22L30 92V28L22 20Z" fill="url(#bcGoldGrad)" />
+          <path d="M98 34L86 22H58L44 36V84L58 98H86L98 86L86 76L78 84H62L56 78V42L62 36H78L86 44L98 34Z" fill="url(#bcGoldGrad)" opacity="0.92" />
+          <path d="M50 42L64 56L50 70" stroke="url(#bcGoldGrad)" stroke-width="5" stroke-linejoin="round" fill="none" />
+        </svg>
+        <div class="leading-none">
+          <span class="font-serif text-xl sm:text-2xl tracking-[0.22em] font-semibold gold-gradient-text block">BLACK CUT</span>
+          <span class="text-[10px] uppercase tracking-[0.3em] text-zinc-400">Berlin · Mitte</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-xs uppercase tracking-[0.18em] text-zinc-300">
+        <a href="#about" class="hover:text-gold transition-colors">О нас</a>
+        <a href="#services" class="hover:text-gold transition-colors">Услуги и цены</a>
+        <a href="#gallery" class="hover:text-gold transition-colors">Галерея процесса</a>
+        <a href="#masters" class="hover:text-gold transition-colors">Мастера</a>
+        <a href="#booking" class="hover:text-gold transition-colors">Запись</a>
+        <a href="#contacts" class="hover:text-gold transition-colors">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#booking" class="gold-btn px-5 py-2.5 rounded-sm text-xs uppercase tracking-[0.18em] font-semibold whitespace-nowrap">
+          Записаться
+        </a>
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 rounded-sm border border-gold/25 text-gold hover:bg-gold/10" aria-label="Открыть меню">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-gold/15 bg-graphite px-6 py-5 space-y-3 text-sm uppercase tracking-[0.16em] text-zinc-200">
+      <a href="#about" class="block py-1.5 hover:text-gold mobile-link">О нас</a>
+      <a href="#services" class="block py-1.5 hover:text-gold mobile-link">Услуги и цены</a>
+      <a href="#gallery" class="block py-1.5 hover:text-gold mobile-link">Галерея процесса</a>
+      <a href="#masters" class="block py-1.5 hover:text-gold mobile-link">Мастера</a>
+      <a href="#booking" class="block py-1.5 hover:text-gold mobile-link">Запись</a>
+      <a href="#contacts" class="block py-1.5 hover:text-gold mobile-link">Контакты</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO-БЛОК ==================== -->
+  <section class="relative overflow-hidden py-16 sm:py-24 lg:py-28 border-b border-gold/15">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,175,55,0.12),transparent_55%)] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center relative">
+      <div class="lg:col-span-7 space-y-7">
+        <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-sm border border-gold/30 bg-walnut/50 text-xs uppercase tracking-[0.25em] text-champagne">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+          Luxury Dark Editorial · Torstraße 114
+        </div>
+
+        <div class="flex items-center gap-5">
+          <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0" viewBox="0 0 120 120" fill="none" aria-label="Переплетённая монограмма BC">
+            <rect x="2" y="2" width="116" height="116" rx="4" stroke="url(#bcGoldGrad)" stroke-opacity="0.35" stroke-width="1.5" />
+            <path d="M22 22H64L75 33L64 44H42V56H59L68 65L59 74H42V88H69L79 98H22L31 89V31L22 22Z" fill="url(#bcGoldGrad)" />
+            <path d="M98 35L86 23H58L45 36V84L58 97H86L98 85L86 75L78 83H63L56 76V44L63 37H78L86 45L98 35Z" fill="url(#bcGoldGrad)" />
+            <path d="M51 43L67 59L51 75" stroke="#09090B" stroke-width="3" />
+            <path d="M50 43L66 59L50 75" stroke="url(#bcGoldGrad)" stroke-width="4.5" fill="none" />
+          </svg>
+          <div>
+            <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-[0.12em] gold-gradient-text leading-none">
+              BLACK CUT
+            </h1>
+            <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-zinc-400 mt-2">
+              Искусство точной геометрии и мужского стиля
+            </p>
+          </div>
+        </div>
+
+        <p class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
+          Закрытый барбершоп в самом сердце Берлина. Тёмный орех, итальянская кожа, тёплое золото софитов и мастера, для которых стрижка — архитектура формы, а не поток.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#booking" class="gold-btn px-7 py-3.5 rounded-sm text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold">
+            Записаться в кресло
+          </a>
+          <a href="#gallery" class="px-7 py-3.5 rounded-sm text-xs sm:text-sm uppercase tracking-[0.2em] border border-gold/40 text-champagne hover:bg-gold/10 transition-colors">
+            Смотреть 5 кадров
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gold/15 max-w-xl">
+          <div>
+            <div class="font-serif text-2xl sm:text-3xl text-gold font-semibold">12+</div>
+            <div class="text-xs text-zinc-400 uppercase tracking-wider mt-1">Лет практики</div>
+          </div>
+          <div>
+            <div class="font-serif text-2xl sm:text-3xl text-gold font-semibold">4.9 ★</div>
+            <div class="text-xs text-zinc-400 uppercase tracking-wider mt-1">Рейтинг гостей</div>
+          </div>
+          <div>
+            <div class="font-serif text-2xl sm:text-3xl text-gold font-semibold">100%</div>
+            <div class="text-xs text-zinc-400 uppercase tracking-wider mt-1">Ручной финиш</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Карточка вечернего фасада -->
+      <div class="lg:col-span-5">
+        <div class="luxury-card rounded-sm p-3 sm:p-4 shadow-2xl">
+          <div class="relative aspect-[4/3] rounded-sm overflow-hidden walnut-texture flex flex-col justify-between p-6 border border-gold/25">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.25em] text-champagne/80">
+              <span>Evening Facade</span>
+              <span>20:00 CET</span>
+            </div>
+
+            <!-- Стилизованный архитектурный фасад -->
+            <div class="my-auto border border-gold/45 bg-obsidian/80 backdrop-blur-sm p-6 text-center space-y-2 shadow-[0_0_50px_rgba(212,175,55,0.14)]">
+              <div class="flex items-center justify-center gap-3">
+                <svg class="w-8 h-8" viewBox="0 0 120 120" fill="none">
+                  <path d="M22 22H64L75 33L64 44H42V56H59L68 65L59 74H42V88H69L79 98H22L31 89V31L22 22Z" fill="url(#bcGoldGrad)" />
+                  <path d="M98 35L86 23H58L45 36V84L58 97H86L98 85L86 75L78 83H63L56 76V44L63 37H78L86 45L98 35Z" fill="url(#bcGoldGrad)" />
+                </svg>
+                <span class="font-serif text-3xl tracking-[0.25em] gold-gradient-text font-semibold">BLACK CUT</span>
+              </div>
+              <p class="text-[10px] uppercase tracking-[0.38em] text-zinc-400">Premium Barbershop · Berlin</p>
+              <div class="grid grid-cols-3 gap-2 pt-4">
+                <div class="h-14 border border-gold/25 bg-amber-100/5 flex items-end justify-center p-1">
+                  <span class="w-full h-1.5 bg-gold/60"></span>
+                </div>
+                <div class="h-14 border border-gold/40 bg-amber-100/10 flex items-end justify-center p-1">
+                  <span class="w-full h-1.5 bg-gold"></span>
+                </div>
+                <div class="h-14 border border-gold/25 bg-amber-100/5 flex items-end justify-center p-1">
+                  <span class="w-full h-1.5 bg-gold/60"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-zinc-300">
+              <span>Тёплый золотой свет витрин</span>
+              <button type="button" onclick="openLightbox(0)" class="text-gold hover:underline uppercase tracking-widest text-[11px]">
+                Открыть кадр →
+              </button>
+            </div>
+          </div>
+          <div class="pt-3 px-1 flex items-center justify-between text-xs text-zinc-400">
+            <span>Кадр 01/05 — Вечерний экстерьер кампании</span>
+            <span class="text-gold">BLACK CUT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== О НАС ==================== -->
+  <section id="about" class="py-20 sm:py-24 border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="text-xs uppercase tracking-[0.3em] text-gold">Философия бренда</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
+          Тишина тёмного ореха и безупречный контур
+        </h2>
+        <div class="editorial-divider w-32 my-4"></div>
+        <p class="text-zinc-400 leading-relaxed">
+          Мы объединили эстетику классического джентльменского клуба и современную технику фейда. Каждый визит начинается с диагностики роста волос и формы черепа, а завершается горячим полотенцем и укладкой на фирменных составах.
+        </p>
+      </div>
+      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+        <div class="luxury-card p-6 rounded-sm space-y-2">
+          <div class="text-gold text-xs uppercase tracking-[0.22em]">01 / Атмосфера</div>
+          <h3 class="font-serif text-2xl text-white">Единый визуальный код</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Графитовые стены, ламели из тёмного ореха, латунная фурнитура и приглушённый свет без визуального шума.</p>
+        </div>
+        <div class="luxury-card p-6 rounded-sm space-y-2">
+          <div class="text-gold text-xs uppercase tracking-[0.22em]">02 / Инструмент</div>
+          <h3 class="font-serif text-2xl text-white">Японская сталь и золото</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Балансированные ножницы, триммеры с тонким шагом и стерильная подготовка каждого комплекта перед гостем.</p>
+        </div>
+        <div class="luxury-card p-6 rounded-sm space-y-2">
+          <div class="text-gold text-xs uppercase tracking-[0.22em]">03 / Сервис</div>
+          <h3 class="font-serif text-2xl text-white">Точность по таймингу</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Никакого ожидания: ваше кресло, полотенца и напитки готовы к назначенной минуте.</p>
+        </div>
+        <div class="luxury-card p-6 rounded-sm space-y-2">
+          <div class="text-gold text-xs uppercase tracking-[0.22em]">04 / Уход</div>
+          <h3 class="font-serif text-2xl text-white">Линия BLACK CUT</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Масла с кедром и ветивером, матовые глины и бальзамы для бороды, созданные для стойкого объёма.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ИНТЕРАКТИВНАЯ ГАЛЕРЕЯ «5 КАДРОВ КАМПАНИИ» ==================== -->
+  <section id="gallery" class="py-20 sm:py-24 bg-graphite/60 border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="space-y-2">
+          <span class="text-xs uppercase tracking-[0.3em] text-gold">Рекламная кампания</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold">5 кадров кампании / Процесс</h2>
+        </div>
+        <p class="text-sm text-zinc-400 max-w-md">
+          Переключайте этапы съёмки или нажмите на кадр, чтобы открыть полноэкранный лайтбокс.
+        </p>
+      </div>
+
+      <!-- Вкладки -->
+      <div id="galleryTabs" class="flex flex-wrap gap-2" role="tablist"></div>
+
+      <!-- Основной showcase-блок -->
+      <div id="galleryShowcase" class="luxury-card rounded-sm p-4 sm:p-8 grid lg:grid-cols-12 gap-8 items-center"></div>
+
+      <!-- Миниатюры всех 5 кадров -->
+      <div id="galleryThumbnails" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== УСЛУГИ И ПРАЙС-ЛИСТ ==================== -->
+  <section id="services" class="py-20 sm:py-24 border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div class="space-y-2">
+          <span class="text-xs uppercase tracking-[0.3em] text-gold">Прайс-лист · EUR</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold">Услуги и цены</h2>
+        </div>
+        <div id="serviceFilters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="servicesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- ==================== КОМАНДА МАСТЕРОВ ==================== -->
+  <section id="masters" class="py-20 sm:py-24 bg-graphite/60 border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div class="space-y-2">
+          <span class="text-xs uppercase tracking-[0.3em] text-gold">Команда</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold">Мастера BLACK CUT</h2>
+        </div>
+        <div id="masterFilters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="mastersGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== ИНТЕРАКТИВНАЯ ОНЛАЙН-ЗАПИСЬ ==================== -->
+  <section id="booking" class="py-20 sm:py-24 border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-7 luxury-card rounded-sm p-6 sm:p-10 space-y-6">
+        <div class="space-y-2">
+          <span class="text-xs uppercase tracking-[0.3em] text-gold">Онлайн-бронирование</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold">Запись в барбершоп</h2>
+          <p class="text-sm text-zinc-400">Выберите услугу, мастера, дату и удобный слот. Подтверждение появится мгновенно.</p>
+        </div>
+
+        <form id="bookingForm" class="space-y-5">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="bookingService" class="block text-xs uppercase tracking-wider text-zinc-300 mb-2">Услуга</label>
+              <select id="bookingService" class="w-full bg-obsidian border border-gold/25 rounded-sm px-4 py-3 text-sm text-white focus:outline-none focus:border-gold"></select>
+            </div>
+            <div>
+              <label for="bookingMaster" class="block text-xs uppercase tracking-wider text-zinc-300 mb-2">Мастер</label>
+              <select id="bookingMaster" class="w-full bg-obsidian border border-gold/25 rounded-sm px-4 py-3 text-sm text-white focus:outline-none focus:border-gold"></select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="bookingDate" class="block text-xs uppercase tracking-wider text-zinc-300 mb-2">Дата</label>
+              <input id="bookingDate" type="date" required class="w-full bg-obsidian border border-gold/25 rounded-sm px-4 py-3 text-sm text-white focus:outline-none focus:border-gold" />
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-zinc-300 mb-2">Время</label>
+              <div id="timeSlots" class="grid grid-cols-3 gap-2"></div>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="bookingName" class="block text-xs uppercase tracking-wider text-zinc-300 mb-2">Ваше имя</label>
+              <input id="bookingName" type="text" required placeholder="Александр" class="w-full bg-obsidian border border-gold/25 rounded-sm px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-gold" />
+            </div>
+            <div>
+              <label for="bookingPhone" class="block text-xs uppercase tracking-wider text-zinc-300 mb-2">Телефон</label>
+              <input id="bookingPhone" type="tel" required placeholder="+49 30 0000 0000" class="w-full bg-obsidian border border-gold/25 rounded-sm px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-gold" />
+            </div>
+          </div>
+
+          <button type="submit" class="gold-btn w-full py-4 rounded-sm text-xs sm:text-sm uppercase tracking-[0.22em] font-semibold">
+            Подтвердить запись
+          </button>
+        </form>
+
+        <div id="bookingConfirmation" class="hidden p-4 rounded-sm border border-gold/50 bg-gold/10 text-sm text-champagne"></div>
+      </div>
+
+      <!-- Сохранённые записи гостя -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="luxury-card rounded-sm p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl text-white">Ваши записи</h3>
+            <span id="bookingsCount" class="text-xs px-2.5 py-1 rounded-sm bg-gold/15 text-gold border border-gold/30">0</span>
+          </div>
+          <div id="bookingsList" class="space-y-3 text-sm">
+            <p class="text-zinc-500 text-xs">Пока нет активных записей. Заполните форму слева.</p>
+          </div>
+        </div>
+
+        <div class="luxury-card rounded-sm p-6 walnut-texture space-y-2">
+          <div class="text-xs uppercase tracking-[0.22em] text-gold">Привилегия BLACK CUT</div>
+          <p class="font-serif text-2xl text-white">Эспрессо или виски-комплимент</p>
+          <p class="text-xs text-zinc-300 leading-relaxed">Включены в каждый визит в вечерние часы с 18:00 до закрытия.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== КОСМЕТИКА И УХОД BLACK CUT ==================== -->
+  <section id="products" class="py-20 sm:py-24 bg-graphite/60 border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="space-y-2">
+        <span class="text-xs uppercase tracking-[0.3em] text-gold">Home Care</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold">Косметика BLACK CUT</h2>
+      </div>
+      <div id="productsGrid" class="grid md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== ОТЗЫВЫ И FAQ ==================== -->
+  <section class="py-20 sm:py-24 border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12">
+      <!-- Отзывы -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="space-y-2">
+          <span class="text-xs uppercase tracking-[0.3em] text-gold">Отзывы</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold">Гости о нас</h2>
+        </div>
+        <div class="space-y-4">
+          <article class="luxury-card p-6 rounded-sm space-y-3">
+            <div class="flex items-center justify-between text-xs text-gold">
+              <span>★★★★★</span>
+              <span class="text-zinc-500">Максим В.</span>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed">«Лучший переход в Берлине. Мастер работает ножницами так спокойно, что через десять минут забываешь о времени. Атмосфера и свет — чистый люкс».</p>
+          </article>
+          <article class="luxury-card p-6 rounded-sm space-y-3">
+            <div class="flex items-center justify-between text-xs text-gold">
+              <span>★★★★★</span>
+              <span class="text-zinc-500">Даниил К.</span>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed">«Взял масло для бороды BLACK CUT и комплекс стрижка + оформление. Форма держится три недели без потери объёма».</p>
+          </article>
+          <article class="luxury-card p-6 rounded-sm space-y-3">
+            <div class="flex items-center justify-between text-xs text-gold">
+              <span>★★★★★</span>
+              <span class="text-zinc-500">Лукас Р.</span>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed">«Редкий случай, когда интерьер в жизни ещё глубже и благороднее, чем на фотографиях. Запись прошла за минуту».</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="space-y-2">
+          <span class="text-xs uppercase tracking-[0.3em] text-gold">Вопросы и ответы</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold">FAQ</h2>
+        </div>
+        <div id="faqList" class="space-y-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== КОНТАКТЫ И КАРТА (БЕРЛИН, MITTE) ==================== -->
+  <section id="contacts" class="py-20 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-stretch">
+      <div class="lg:col-span-5 luxury-card rounded-sm p-7 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <span class="text-xs uppercase tracking-[0.3em] text-gold">Локация</span>
+          <h2 class="font-serif text-4xl font-semibold">BLACK CUT Mitte</h2>
+          <div class="space-y-3 text-sm text-zinc-300">
+            <p><strong class="text-white font-medium">Адрес:</strong> Torstraße 114, 10119 Berlin, Germany</p>
+            <p><strong class="text-white font-medium">Часы работы:</strong> Пн–Вс, 09:00 – 21:00</p>
+            <p><strong class="text-white font-medium">Телефон:</strong> +49 30 5557 8910</p>
+            <p><strong class="text-white font-medium">E-mail:</strong> concierge@blackcut-berlin.de</p>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-gold/15 flex flex-wrap gap-3">
+          <a href="#booking" class="gold-btn px-5 py-2.5 rounded-sm text-xs uppercase tracking-[0.18em] font-semibold">Записаться</a>
+          <button type="button" onclick="copyAddress()" class="px-5 py-2.5 rounded-sm text-xs uppercase tracking-[0.18em] border border-gold/35 text-champagne hover:bg-gold/10 transition-colors">
+            Копировать адрес
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 luxury-card rounded-sm overflow-hidden min-h-[340px]">
+        <iframe
+          title="Карта BLACK CUT Berlin Mitte"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=13.392%2C52.524%2C13.418%2C52.536&amp;layer=mapnik&amp;marker=52.5295%2C13.405"
+          class="w-full h-full min-h-[340px] border-0 grayscale contrast-125 invert-[0.9] hue-rotate-180"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ФУТЕР ==================== -->
+  <footer class="border-t border-gold/20 bg-graphite py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-zinc-400">
+      <div class="flex items-center gap-3">
+        <span class="font-serif text-xl tracking-[0.22em] gold-gradient-text font-semibold">BLACK CUT</span>
+        <span>·</span>
+        <span>Berlin, Torstraße 114</span>
+      </div>
+      <div>© <span id="year"></span> BLACK CUT Barbershop. Все права защищены.</div>
+    </div>
+  </footer>
+
+  <!-- ==================== ЛАЙТБОКС ==================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="max-w-3xl w-full luxury-card rounded-sm p-5 sm:p-7 space-y-5 relative">
+      <button id="closeLightboxBtn" type="button" class="absolute top-4 right-4 w-10 h-10 rounded-sm border border-gold/30 text-gold hover:bg-gold/15 flex items-center justify-center" aria-label="Закрыть">✕</button>
+      <div id="lightboxContent"></div>
+      <div class="flex items-center justify-between pt-2 border-t border-gold/15">
+        <button id="prevFrameBtn" type="button" class="px-4 py-2 text-xs uppercase tracking-widest border border-gold/30 text-champagne hover:bg-gold/10 rounded-sm">← Назад</button>
+        <span id="lightboxCounter" class="text-xs text-zinc-400"></span>
+        <button id="nextFrameBtn" type="button" class="px-4 py-2 text-xs uppercase tracking-widest border border-gold/30 text-champagne hover:bg-gold/10 rounded-sm">Далее →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast уведомление -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden toast-enter px-5 py-3 rounded-sm bg-walnut border border-gold/60 text-champagne text-xs uppercase tracking-widest shadow-xl"></div>
+
+  <script>
+    // ==================== ДАННЫЕ ====================
+    const CAMPAIGN_FRAMES = [
+      {
+        id: 'exterior',
+        tab: '01. Экстерьер',
+        title: 'Вечерний фасад BLACK CUT',
+        tag: 'PHOTO 1 — EXTERIOR',
+        desc: 'Тёмный гранитный фасад, объёмная монограмма BC с тёплой золотой подсветкой и витрины, открывающие вид на ореховые панели.',
+        accent: 'from-amber-950/70 via-zinc-950 to-black'
+      },
+      {
+        id: 'prep',
+        tab: '02. Подготовка',
+        title: 'Подготовка мастера и инструмента',
+        tag: 'PHOTO 2 — BARBER',
+        desc: 'Мастер в чёрной рубашке и фартуке с золотой вышивкой BC выстраивает ритм сеанса рядом с креслом из натуральной кожи.',
+        accent: 'from-stone-900 via-zinc-950 to-obsidian'
+      },
+      {
+        id: 'scissors',
+        tab: '03. Стрижка ножницами',
+        title: 'Архитектура формы ножницами',
+        tag: 'PHOTO 3 — HAIRCUT',
+        desc: 'Контроль плотности и текстуры верхнего блока с акцентом на естественное движение волос и чистый контур.',
+        accent: 'from-amber-900/40 via-zinc-950 to-black'
+      },
+      {
+        id: 'trimmer',
+        tab: '04. Финиш триммером',
+        title: 'Прецизионный финиш триммером',
+        tag: 'PHOTO 4 — DETAIL',
+        desc: 'Ювелирная проработка висков и линии шеи до графической чёткости в тёплом контровом свете.',
+        accent: 'from-yellow-950/50 via-zinc-950 to-obsidian'
+      },
+      {
+        id: 'result',
+        tab: '05. Финальный образ',
+        title: 'Уверенный финальный портрет',
+        tag: 'PHOTO 5 — FINAL RESULT',
+        desc: 'Сбалансированный силуэт, матовая текстура укладки и фирменный брендинг BLACK CUT в кадре.',
+        accent: 'from-neutral-900 via-zinc-950 to-black'
+      }
+    ];
+
+    const SERVICES = [
+      { id: 'cut-classic', category: 'Стрижки', name: 'BLACK CUT Signature Haircut', duration: '60 мин', price: 65, desc: 'Консультация, стрижка ножницами и машинкой, мытьё, горячее полотенце и укладка.' },
+      { id: 'cut-skin', category: 'Стрижки', name: 'Zero / Skin Fade Precision', duration: '60 мин', price: 70, desc: 'Бесшовный градиент с финишной проработкой шейвером и стайлингом.' },
+      { id: 'beard-royal', category: 'Борода', name: 'Королевское моделирование бороды', duration: '45 мин', price: 48, desc: 'Форма опасной бритвой, три компресса с эфирными маслами и бальзам.' },
+      { id: 'beard-trim', category: 'Борода', name: 'Коррекция контура бороды', duration: '30 мин', price: 35, desc: 'Быстрое обновление линии щёк и шеи с питательным маслом.' },
+      { id: 'combo-vip', category: 'Комплексы', name: 'BLACK CUT Full Ritual', duration: '90 мин', price: 102, desc: 'Авторская стрижка + оформление бороды + скраб и маска для лица.' },
+      { id: 'care-detox', category: 'Уход', name: 'Детокс-ритуал кожи головы', duration: '40 мин', price: 54, desc: 'Глубокое очищение, тонизирующий массаж и сыворотка для роста волос.' }
+    ];
+
+    const MASTERS = [
+      { name: 'Артём Волков', role: 'Art Director', spec: 'Стрижки', exp: '11 лет опыта', bio: 'Специализируется на сложных текстурных формах и классических силуэтах.' },
+      { name: 'Маркус Линде', role: 'Senior Barber', spec: 'Фейд', exp: '8 лет опыта', bio: 'Эталонный градиент, чистая геометрия и работа с жёстким волосом.' },
+      { name: 'Леон Шмидт', role: 'Beard Specialist', spec: 'Борода', exp: '7 лет опыта', bio: 'Мастер опасного бритья и индивидуального подбора формы бороды.' },
+      { name: 'Денис Орлов', role: 'Style Architect', spec: 'Стрижки', exp: '9 лет опыта', bio: 'Сочетает европейскую editorial-эстетику с комфортным уходом.' }
+    ];
+
+    const PRODUCTS = [
+      { name: 'Cedar & Vetiver Beard Oil', volume: '50 мл', price: 38, desc: 'Смягчает бороду, устраняет сухость и оставляет благородный древесный шлейф.' },
+      { name: 'Matte Clay Sculptor', volume: '100 мл', price: 32, desc: 'Сильная фиксация без блеска для естественного объёма и разделения прядей.' },
+      { name: 'Gold Balm Conditioning', volume: '75 мл', price: 36, desc: 'Успокаивающий бальзам после бритья с пантенолом и экстрактом чёрного тмина.' }
+    ];
+
+    const FAQ_ITEMS = [
+      { q: 'За сколько дней лучше записываться на вечернее время?', a: 'На слоты после 18:00 и в выходные рекомендуем бронировать кресло за 2–4 дня.' },
+      { q: 'Можно ли отменить или перенести запись?', a: 'Да, бесплатный перенос доступен не позднее чем за 3 часа до начала визита.' },
+      { q: 'Подходит ли косметика BLACK CUT для чувствительной кожи?', a: 'Да, формулы разработаны без агрессивных сульфатов и протестированы для ежедневного ухода.' }
+    ];
+
+    const TIME_SLOTS = ['10:00', '11:30', '13:00', '15:00', '17:30', '19:00'];
+
+    // ==================== СОСТОЯНИЕ ====================
+    let activeFrameIndex = 0;
+    let activeServiceCategory = 'Все';
+    let activeMasterSpec = 'Все';
+    let selectedTimeSlot = '17:30';
+    let bookings = JSON.parse(localStorage.getItem('blackcut_bookings') || '[]');
+
+    // ==================== УТИЛИТЫ ====================
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      el.textContent = text;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function copyAddress() {
+      const addr = 'Torstraße 114, 10119 Berlin';
+      const ta = document.createElement('textarea');
+      ta.value = addr;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast('Адрес скопирован');
+    }
+
+    // ==================== ГАЛЕРЕЯ ====================
+    function renderGallery() {
+      const tabsEl = document.getElementById('galleryTabs');
+      const showcaseEl = document.getElementById('galleryShowcase');
+      const thumbsEl = document.getElementById('galleryThumbnails');
+
+      tabsEl.innerHTML = CAMPAIGN_FRAMES.map((f, idx) => `
+        <button type="button" onclick="selectFrame(${idx})"
+          class="px-4 py-2 rounded-sm text-xs uppercase tracking-widest border transition-colors ${
+            idx === activeFrameIndex
+              ? 'bg-gold text-obsidian border-gold font-semibold'
+              : 'bg-obsidian/70 text-zinc-300 border-gold/25 hover:border-gold/60'
+          }">${f.tab}</button>
+      `).join('');
+
+      const frame = CAMPAIGN_FRAMES[activeFrameIndex];
+      showcaseEl.innerHTML = `
+        <div class="lg:col-span-7">
+          <div onclick="openLightbox(${activeFrameIndex})" class="cursor-pointer aspect-[16/10] rounded-sm bg-gradient-to-br ${frame.accent} border border-gold/30 p-7 flex flex-col justify-between relative overflow-hidden group">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.25em] text-champagne/80">
+              <span>${frame.tag}</span>
+              <span>0${activeFrameIndex + 1} / 05</span>
+            </div>
+            <div class="my-auto text-center space-y-3">
+              <svg class="w-14 h-14 mx-auto opacity-90" viewBox="0 0 120 120" fill="none">
+                <path d="M22 22H64L75 33L64 44H42V56H59L68 65L59 74H42V88H69L79 98H22L31 89V31L22 22Z" fill="url(#bcGoldGrad)" />
+                <path d="M98 35L86 23H58L45 36V84L58 97H86L98 85L86 75L78 83H63L56 76V44L63 37H78L86 45L98 35Z" fill="url(#bcGoldGrad)" />
+              </svg>
+              <div class="font-serif text-3xl sm:text-4xl text-white">${frame.title}</div>
+              <div class="text-xs uppercase tracking-[0.3em] text-gold">BLACK CUT · Berlin</div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-zinc-300">
+              <span>Нажмите для полноэкранного просмотра</span>
+              <span class="text-gold group-hover:translate-x-1 transition-transform">Открыть →</span>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 space-y-5">
+          <div class="text-xs uppercase tracking-[0.25em] text-gold">${frame.tag}</div>
+          <h3 class="font-serif text-3xl text-white">${frame.title}</h3>
+          <p class="text-zinc-300 leading-relaxed">${frame.desc}</p>
+          <div class="pt-3 flex gap-3">
+            <button type="button" onclick="openLightbox(${activeFrameIndex})" class="gold-btn px-5 py-2.5 rounded-sm text-xs uppercase tracking-widest font-semibold">Лайтбокс</button>
+            <a href="#booking" class="px-5 py-2.5 rounded-sm text-xs uppercase tracking-widest border border-gold/35 text-champagne hover:bg-gold/10">Записаться</a>
+          </div>
+        </div>
+      `;
+
+      thumbsEl.innerHTML = CAMPAIGN_FRAMES.map((f, idx) => `
+        <button type="button" onclick="selectFrame(${idx})"
+          class="text-left p-3 rounded-sm border transition-all ${
+            idx === activeFrameIndex ? 'border-gold bg-walnut/80' : 'border-gold/15 bg-obsidian/70 hover:border-gold/40'
+          }">
+          <div class="text-[10px] uppercase tracking-widest text-gold">0${idx + 1}</div>
+          <div class="text-xs text-zinc-200 font-medium truncate mt-1">${f.title}</div>
+        </button>
+      `).join('');
+    }
+
+    function selectFrame(idx) {
+      activeFrameIndex = idx;
+      renderGallery();
+    }
+
+    // Лайтбокс
+    function openLightbox(idx) {
+      activeFrameIndex = idx;
+      const modal = document.getElementById('lightboxModal');
+      const frame = CAMPAIGN_FRAMES[idx];
+      document.getElementById('lightboxContent').innerHTML = `
+        <div class="aspect-[16/9] rounded-sm bg-gradient-to-br ${frame.accent} border border-gold/35 p-8 flex flex-col justify-between">
+          <div class="text-xs uppercase tracking-[0.25em] text-gold">${frame.tag}</div>
+          <div class="text-center space-y-2">
+            <div class="font-serif text-4xl text-white">${frame.title}</div>
+            <p class="text-sm text-zinc-300 max-w-xl mx-auto">${frame.desc}</p>
+          </div>
+          <div class="text-[11px] uppercase tracking-[0.3em] text-zinc-400 text-right">BLACK CUT CAMPAIGN</div>
+        </div>
+      `;
+      document.getElementById('lightboxCounter').textContent = `Кадр ${idx + 1} из ${CAMPAIGN_FRAMES.length}`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== УСЛУГИ ====================
+    function renderServices() {
+      const cats = ['Все', 'Стрижки', 'Борода', 'Комплексы', 'Уход'];
+      document.getElementById('serviceFilters').innerHTML = cats.map(c => `
+        <button type="button" onclick="setServiceCategory('${c}')"
+          class="px-4 py-2 rounded-sm text-xs uppercase tracking-widest border transition-colors ${
+            activeServiceCategory === c
+              ? 'bg-gold text-obsidian border-gold font-semibold'
+              : 'border-gold/25 text-zinc-300 hover:border-gold/60'
+          }">${c}</button>
+      `).join('');
+
+      const list = activeServiceCategory === 'Все'
+        ? SERVICES
+        : SERVICES.filter(s => s.category === activeServiceCategory);
+
+      document.getElementById('servicesGrid').innerHTML = list.map(s => `
+        <div class="luxury-card rounded-sm p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs uppercase tracking-widest text-gold">
+              <span>${s.category}</span>
+              <span class="text-zinc-400">${s.duration}</span>
+            </div>
+            <h3 class="font-serif text-2xl text-white">${s.name}</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">${s.desc}</p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-gold/15">
+            <span class="font-serif text-2xl text-champagne font-semibold">${s.price} €</span>
+            <button type="button" onclick="pickServiceForBooking('${s.name}')" class="text-xs uppercase tracking-widest text-gold hover:underline">
+              Выбрать →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setServiceCategory(c) {
+      activeServiceCategory = c;
+      renderServices();
+    }
+
+    function pickServiceForBooking(name) {
+      document.getElementById('bookingService').value = name;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Выбрана услуга: ${name}`);
+    }
+
+    // ==================== МАСТЕРА ====================
+    function renderMasters() {
+      const specs = ['Все', 'Стрижки', 'Фейд', 'Борода'];
+      document.getElementById('masterFilters').innerHTML = specs.map(sp => `
+        <button type="button" onclick="setMasterSpec('${sp}')"
+          class="px-4 py-2 rounded-sm text-xs uppercase tracking-widest border transition-colors ${
+            activeMasterSpec === sp
+              ? 'bg-gold text-obsidian border-gold font-semibold'
+              : 'border-gold/25 text-zinc-300 hover:border-gold/60'
+          }">${sp}</button>
+      `).join('');
+
+      const list = activeMasterSpec === 'Все'
+        ? MASTERS
+        : MASTERS.filter(m => m.spec === activeMasterSpec);
+
+      document.getElementById('mastersGrid').innerHTML = list.map(m => `
+        <div class="luxury-card rounded-sm p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="h-36 rounded-sm walnut-texture border border-gold/20 flex items-center justify-center">
+              <span class="font-serif text-4xl gold-gradient-text">${m.name.split(' ').map(w => w[0]).join('')}</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-widest text-gold">
+              <span>${m.role}</span>
+              <span class="text-zinc-400">${m.exp}</span>
+            </div>
+            <h3 class="font-serif text-2xl text-white">${m.name}</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">${m.bio}</p>
+          </div>
+          <button type="button" onclick="pickMasterForBooking('${m.name}')" class="w-full py-2.5 rounded-sm border border-gold/35 text-xs uppercase tracking-widest text-champagne hover:bg-gold/10 transition-colors">
+            Записаться к мастеру
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function setMasterSpec(sp) {
+      activeMasterSpec = sp;
+      renderMasters();
+    }
+
+    function pickMasterForBooking(name) {
+      document.getElementById('bookingMaster').value = name;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Мастер: ${name}`);
+    }
+
+    // ==================== КОСМЕТИКА ====================
+    function renderProducts() {
+      document.getElementById('productsGrid').innerHTML = PRODUCTS.map(p => `
+        <div class="luxury-card rounded-sm p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="h-40 rounded-sm bg-obsidian border border-gold/20 flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-[10px] uppercase tracking-[0.3em] text-gold">BLACK CUT</span>
+              <span class="font-serif text-xl text-champagne mt-1">${p.name}</span>
+              <span class="text-xs text-zinc-500 mt-1">${p.volume}</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed">${p.desc}</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-gold/15">
+            <span class="font-serif text-2xl text-white">${p.price} €</span>
+            <button type="button" onclick="showToast('«${p.name}» добавлен в список на ресепшене')" class="gold-btn px-4 py-2 rounded-sm text-xs uppercase tracking-widest font-semibold">
+              Зарезервировать
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== FAQ ====================
+    function renderFAQ() {
+      document.getElementById('faqList').innerHTML = FAQ_ITEMS.map((item, i) => `
+        <div class="accordion-item luxury-card rounded-sm ${i === 0 ? 'open' : ''}">
+          <button type="button" onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4">
+            <span class="font-medium text-sm sm:text-base text-white">${item.q}</span>
+            <span class="text-gold text-lg shrink-0">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner px-5 pb-5 text-sm text-zinc-400 leading-relaxed">${item.a}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle('open');
+    }
+
+    // ==================== ЗАПИСЬ ====================
+    function initBookingForm() {
+      const serviceSel = document.getElementById('bookingService');
+      const masterSel = document.getElementById('bookingMaster');
+      const dateInput = document.getElementById('bookingDate');
+
+      serviceSel.innerHTML = SERVICES.map(s => `<option value="${s.name}">${s.name} — ${s.price} €</option>`).join('');
+      masterSel.innerHTML = MASTERS.map(m => `<option value="${m.name}">${m.name} (${m.role})</option>`).join('');
+
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.value = today;
+      dateInput.min = today;
+
+      renderTimeSlots();
+      renderBookingsList();
+
+      document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entry = {
+          id: Date.now(),
+          service: serviceSel.value,
+          master: masterSel.value,
+          date: dateInput.value,
+          time: selectedTimeSlot,
+          name: document.getElementById('bookingName').value.trim(),
+          phone: document.getElementById('bookingPhone').value.trim()
+        };
+        bookings.unshift(entry);
+        localStorage.setItem('blackcut_bookings', JSON.stringify(bookings));
+        renderBookingsList();
+
+        const conf = document.getElementById('bookingConfirmation');
+        conf.classList.remove('hidden');
+        conf.innerHTML = `Запись подтверждена для <strong>${entry.name}</strong>: ${entry.service} у мастера <strong>${entry.master}</strong> — ${entry.date} в <strong>${entry.time}</strong>.`;
+        showToast('Запись сохранена');
+        e.target.reset();
+        dateInput.value = today;
+      });
+    }
+
+    function renderTimeSlots() {
+      document.getElementById('timeSlots').innerHTML = TIME_SLOTS.map(slot => `
+        <button type="button" onclick="selectSlot('${slot}')"
+          class="py-2.5 rounded-sm text-xs border transition-colors ${
+            selectedTimeSlot === slot
+              ? 'bg-gold text-obsidian border-gold font-semibold'
+              : 'bg-obsidian text-zinc-300 border-gold/25 hover:border-gold/60'
+          }">${slot}</button>
+      `).join('');
+    }
+
+    function selectSlot(slot) {
+      selectedTimeSlot = slot;
+      renderTimeSlots();
+    }
+
+    function renderBookingsList() {
+      const listEl = document.getElementById('bookingsList');
+      document.getElementById('bookingsCount').textContent = bookings.length;
+      if (!bookings.length) {
+        listEl.innerHTML = '<p class="text-zinc-500 text-xs">Пока нет активных записей. Заполните форму слева.</p>';
+        return;
+      }
+      listEl.innerHTML = bookings.map(b => `
+        <div class="p-3.5 rounded-sm bg-obsidian border border-gold/25 flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-white font-medium text-xs sm:text-sm">${b.service}</div>
+            <div class="text-xs text-zinc-400">${b.master} · ${b.date} в ${b.time}</div>
+            <div class="text-[11px] text-gold">${b.name} · ${b.phone}</div>
+          </div>
+          <button type="button" onclick="removeBooking(${b.id})" class="text-zinc-500 hover:text-red-400 text-xs px-2 py-1" aria-label="Удалить">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function removeBooking(id) {
+      bookings = bookings.filter(b => b.id !== id);
+      localStorage.setItem('blackcut_bookings', JSON.stringify(bookings));
+      renderBookingsList();
+      showToast('Запись отменена');
+    }
+
+    // ==================== ИНИЦИАЛИЗАЦИЯ ====================
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden'));
+    });
+
+    document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+    document.getElementById('prevFrameBtn').addEventListener('click', () => {
+      activeFrameIndex = (activeFrameIndex - 1 + CAMPAIGN_FRAMES.length) % CAMPAIGN_FRAMES.length;
+      openLightbox(activeFrameIndex);
+      renderGallery();
+    });
+    document.getElementById('nextFrameBtn').addEventListener('click', () => {
+      activeFrameIndex = (activeFrameIndex + 1) % CAMPAIGN_FRAMES.length;
+      openLightbox(activeFrameIndex);
+      renderGallery();
+    });
+    document.getElementById('lightboxModal').addEventListener('click', (e) => {
+      if (e.target.id === 'lightboxModal') closeLightbox();
+    });
+
+    renderGallery();
+    renderServices();
+    renderMasters();
+    renderProducts();
+    renderFAQ();
+    initBookingForm();
+  </script>
+</body>
+</html>
